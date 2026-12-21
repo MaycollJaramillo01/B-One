@@ -1,0 +1,232 @@
+.builder {
+  max-width: 1200px;
+  margin: auto;
+}
+.builder h2,
+.follow .purple,
+.follow small,
+.tools,
+.savebar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.prompt,
+.fields,
+.editor,
+.pair,
+.choice {
+  display: grid;
+  gap: 15px;
+}
+.prompt {
+  grid-template-columns: minmax(0, 1fr) 106px auto;
+  align-items: end;
+}
+.fields {
+  grid-template-columns: 2fr 1.3fr 0.8fr 1fr;
+}
+.builder input,
+.builder textarea,
+.follow textarea {
+  background: white;
+  min-width: 0;
+}
+.builder small {
+  margin-top: 6px;
+}
+.builder .entry > div.tools {
+  flex: 0 0 auto;
+}
+.builder .tools {
+  gap: 14px;
+}
+.builder .panel {
+  padding: 24px;
+}
+.editor {
+  grid-template-columns: minmax(235px, 1fr) minmax(0, 2.35fr);
+  align-items: start;
+  gap: 24px;
+}
+.question-list {
+  margin: 18px 0;
+  display: grid;
+  gap: 6px;
+  max-height: 53vh;
+  overflow: auto;
+}
+.question-list button {
+  text-align: left;
+  padding: 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 530;
+}
+.question-list button:hover {
+  background: #faf8ff;
+}
+.question-list [aria-pressed="true"] {
+  color: #5a20c8;
+  background: #f1eaff;
+}
+.question-list span {
+  display: inline-grid;
+  place-items: center;
+  background: #f2f1fa;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+.question-list [aria-pressed="true"] span {
+  color: #fff;
+  background: var(--purple);
+}
+.pair {
+  grid-template-columns: minmax(0, 1fr) 125px;
+}
+.choice {
+  grid-template-columns: minmax(0, 1fr) 80px 30px;
+  align-items: center;
+  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.choice:has(strong) {
+  margin-top: 22px;
+}
+.choice input {
+  margin: 0;
+}
+.builder .editor h2 {
+  margin: 0;
+}
+.savebar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 15px 0;
+  background: #fafafefa;
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+.follow {
+  background: linear-gradient(140deg, #f4f0ff, white 65%);
+  border-color: #e0d4f8;
+}
+.follow h2 {
+  margin: 18px 0 8px;
+}
+.follow .recommendation {
+  padding: 15px 18px;
+  margin: 17px 0;
+  border-left: 3px solid #7434db;
+  background: #ffffffbd;
+}
+.follow .recommendation p {
+  color: var(--ink);
+}
+.follow details {
+  margin-top: 10px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.follow .history {
+  margin-top: 18px;
+  border-left: 2px solid #e0d4f8;
+  padding-left: 14px;
+}
+.follow .history p {
+  font-size: 14px;
+}
+.follow textarea {
+  margin-bottom: 10px;
+}
+.breakdown {
+  margin-bottom: 20px;
+}
+.breakdown span {
+  color: #6023cb;
+  font-weight: 600;
+}
+.builder input,
+.builder textarea {
+  scroll-margin-bottom: 110px;
+}
+.builder label,
+.prompt label,
+.editor input {
+  min-width: 0;
+}
+.builder .fields label {
+  margin-top: 0;
+}
+.builder strong,
+.card h3,
+.card p,
+.item strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .question-list {
+    max-height: 190px;
+  }
+  .builder .panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 660px) {
+  .prompt {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 10px;
+  }
+  .prompt label:first-child {
+    grid-column: 1/-1;
+  }
+  .builder .entry > div.tools {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+  .fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fields label:first-child,
+  .fields label:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  .savebar {
+    justify-content: space-between;
+  }
+  .savebar button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .choice {
+    grid-template-columns: minmax(0, 1fr) 70px 27px;
+  }
+  .builder .tools {
+    gap: 6px;
+  }
+  .follow {
+    padding: 16px;
+  }
+  .follow .recommendation {
+    padding: 12px;
+  }
+  .builder .entry > div.tools {
+    gap: 18px;
+  }
+}

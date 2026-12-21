@@ -1,0 +1,17 @@
+.data/
+.env*
+.git/
+.playwright-cli/
+node_modules/
+test-results/
+dist/
+backups/
+docs/
+tests/
+*.log
+*.dump
+*.zip
+models/*.onnx
+models/*.json
+models/*.part
+.codebase-memory/

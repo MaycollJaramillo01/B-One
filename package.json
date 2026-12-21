@@ -1,0 +1,46 @@
+{
+  "name": "b-one",
+  "version": "1.0.0",
+  "description": "Portal de diagnósticos organizacionales B One",
+  "scripts": {
+    "test": "node --test tests/api.test.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "admin": "node --env-file-if-exists=.env server/admin.js",
+    "test:ui": "playwright test tests/ui.spec.js --workers=1",
+    "prebuild": "node scripts/model.js",
+    "model": "node scripts/model.js"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@huggingface/tokenizers": "^0.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.94.0",
+    "nodemailer": "^10.6.8",
+    "onnxruntime-node": "^1.31.1",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/cli": "^0.1.27",
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "smtp-server": "^3.22.1",
+    "vite": "^8.4.4",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x || 26.x"
+  }
+}

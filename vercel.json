@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "ONNXRUNTIME_NODE_INSTALL=skip npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "regions": ["iad1"],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 120,
+      "includeFiles": "{models/**,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/**,node_modules/pdfkit/js/data/**}",
+      "excludeFiles": "{node_modules/@electric-sql/**,node_modules/onnxruntime-node/bin/napi-v6/{win32,darwin}/**,node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**,node_modules/@playwright/**,dist/**,public/**,tests/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api?__path=$1" },
+    { "source": "/health", "destination": "/api?__path=health" },
+    { "source": "/pago", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}

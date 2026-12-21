@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+.env
+.env.*
+!.env.example
+.vercel/
+.playwright-cli/
+test-results/
+backups/
+models/*.onnx
+models/tokenizer*.json
+models/*.part
+*.log
+*.dump
+*.zip
+.codebase-memory/

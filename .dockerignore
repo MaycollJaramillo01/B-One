@@ -1,0 +1,14 @@
+*
+!server/
+!server/**
+!src/
+!src/**
+!public/
+!public/**
+!index.html
+!package.json
+!package-lock.json
+!models/
+!models/**
+!scripts/
+!scripts/**
